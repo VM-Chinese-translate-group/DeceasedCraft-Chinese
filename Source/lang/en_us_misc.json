@@ -23,7 +23,7 @@
   "deceasedcraft.horde.horde_ingame_day_end": "ingame days.",
   "deceasedcraft.horde.mutation": "§cThe infection mutates... Your survival timeline has permanently advanced by 15 days!",
   "item.minecraft.enchanted_book": "Upgrade Parts",
-  "deceasedcraft.survivor.signal.id": "# %s",
+  "deceasedcraft.survivor.signal.id": "# %s ",
   "deceasedcraft.survivor.signal.pos": "Distance: %sm | X: %s Y: %s Z: %s",
   "deceasedcraft.survivor.signal.message": "Searching for survivor signals...",
   "deceasedcraft.survivor.signal.none": "No signals found.",
