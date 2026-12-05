@@ -28,6 +28,15 @@ def fetch_json(url: str, headers: dict[str, str]) -> list[dict[str, str]]:
     response.raise_for_status()
     return response.json()
 
+def load_json_file(file_path: str | Path) -> dict:
+    """使用 utf-8-sig 读取 JSON 文件，自动兼容带 BOM 和无 BOM 的 UTF-8 文件"""
+    try:
+        with open(file_path, "r", encoding="utf-8-sig") as f:
+            return json.load(f)
+    except json.JSONDecodeError as e:
+        print(f"[ERROR] JSON 解析失败，请检查文件语法: {file_path}")
+        raise e
+
 
 def translate(file_id: int) -> Tuple[list[str], list[str]]:
     url = f"https://paratranz.cn/api/projects/{PROJECT_ID}/files/{file_id}/translation"
@@ -98,8 +107,7 @@ def save_translation(zh_cn_dict: dict[str, str], path: Path) -> None:
 
     with open(file_path, "w", encoding="UTF-8") as f:
         try:
-            with open(source_path, "r", encoding="UTF-8") as f1:
-                source_json: dict = json.load(f1)
+            source_json: dict = load_json_file(source_path)
             print(f"[DEBUG] 成功读取源文件: {source_path}")
 
             for key, val in zh_cn_dict.items():
@@ -121,8 +129,7 @@ def process_translation(file_id: int, path: Path) -> dict[str, str]:
     keys, values = translate(file_id)
 
     try:
-        with open("Source/" + str(path), "r", encoding="UTF-8") as f:
-            zh_cn_dict = json.load(f)
+        zh_cn_dict = load_json_file("Source/" + str(path))
     except IOError:
         zh_cn_dict = {}
 
@@ -235,8 +242,7 @@ def main() -> None:
         print(f"[DEBUG] 合并文件尝试匹配源文件: {source_path}")
 
         try:
-            with open(source_path, "r", encoding="UTF-8") as f1:
-                source_json: dict = json.load(f1)
+            source_json: dict = load_json_file(source_path)
             print(f"[DEBUG] 成功读取合并文件的 Source 源文件: {source_path}")
             for key, val in merged_translations.items():
                 if "->" in key:
