@@ -1,10 +1,10 @@
 {
-    "searchable_ftbquests.gui.search":"Search",
+    "searchable_ftbquests.gui.search":"搜索",
     "searchable_ftbquests.gui.navigate":"Navigate to",
     "searchable_ftbquests.gui.preview":"Preview",
-    "searchable_ftbquests.gui.search.ghost":"Type to search... | Type '[' for filtered search",
-    "fluid.searchable_ftbquests.unknown":"Unknown Fluid",
-    "item.searchable_ftbquests.unknown":"Unknown Item",
-    "block.searchable_ftbquests.unknown":"Unknown Block",
-    "entity.searchable_ftbquests.unknown":"Unknown Entity"
+    "searchable_ftbquests.gui.search.ghost":"输入以搜索……丨输入“[”以高级搜索",
+    "fluid.searchable_ftbquests.unknown":"未知流体",
+    "item.searchable_ftbquests.unknown":"未知物品",
+    "block.searchable_ftbquests.unknown":"未知方块",
+    "entity.searchable_ftbquests.unknown":"未知实体"
 }
