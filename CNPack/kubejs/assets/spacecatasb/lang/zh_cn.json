@@ -48,5 +48,11 @@
     "tooltip.translation.spacecatasb.settitle.iron":"铁",
     "tooltip.translation.spacecatasb.settitle.gold":"金",
     "tooltip.translation.spacecatasb.settitle.diamond":"钻石",
-    "tooltip.translation.spacecatasb.settitle.netherite":"下界合金"
+    "tooltip.translation.spacecatasb.settitle.netherite":"下界合金",
+    "tooltip.translation.spacecatasb.conditions.description.onfire":"on fire",
+    "tooltip.translation.spacecatasb.conditions.description.isriding":"riding",
+    "tooltip.translation.spacecatasb.conditions.description.ylevelrange":"y-level is between",
+    "tooltip.translation.spacecatasb.conditions.description.healthrange":"health is between",
+    "tooltip.translation.spacecatasb.conditions.description.armorrange":"armor is between",
+    "tooltip.translation.spacecatasb.chanceofapplying":"chance of applying"
 }

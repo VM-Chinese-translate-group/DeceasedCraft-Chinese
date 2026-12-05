@@ -1,0 +1,14 @@
+{
+    "vmct_i18n_openpartiesandclaims.screen.claim_config_shortcut":"C",
+    "vmct_i18n_openpartiesandclaims.text.unavailable":"N/A",
+    "vmct_i18n_openpartiesandclaims.connection.version_mismatch":"Open Parties and Claims的服务端与客户端模组版本不匹配！",
+    "vmct_i18n_openpartiesandclaims.command.about_header":"===== Open Parties and Claims",
+    "vmct_i18n_openpartiesandclaims.rank.member":"队员",
+    "vmct_i18n_openpartiesandclaims.rank.claimer":"领地认领者",
+    "vmct_i18n_openpartiesandclaims.rank.moderator":"队伍协管员",
+    "vmct_i18n_openpartiesandclaims.rank.admin":"队伍管理员",
+    "vmct_i18n_openpartiesandclaims.rank.owner":"队长",
+    "vmct_i18n_openpartiesandclaims.controls.category":"Open Parties and Claims",
+    "gui.xaero_pac_title_wilderness":"无主地",
+    "gui.xaero.claims_welcome_message_format":"%2$s %1$s %2$s"
+}

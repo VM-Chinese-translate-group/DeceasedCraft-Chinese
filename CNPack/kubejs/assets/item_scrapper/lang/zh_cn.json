@@ -16,5 +16,13 @@
     "item_scrapper.config.show_hits":"显示所需捶打次数",
     "item_scrapper.config.show_return":"显示返还物品量",
     "item_scrapper.config.show_explosion":"显示爆炸概率",
-    "item_scrapper.config.show_durability":"显示耐久信息"
+    "item_scrapper.config.show_durability":"显示耐久信息",
+    "jei.item_scrapper.scrapping":"物品拆解",
+    "jei.item_scrapper.category.scrapping":"物品拆解",
+    "jei.item_scrapper.recipe.hits_required":"需要的捶打次数：%s",
+    "jei.item_scrapper.recipe.return_range":"原材料返还率：%s%% - %s%%",
+    "jei.item_scrapper.recipe.explosion_chance":"爆炸概率：%s%%",
+    "jei.item_scrapper.recipe.durability_multiplier":"耐久度会影响输出量",
+    "jei.item_scrapper.tooltip.uncertain_output":"输出量会随机波动",
+    "jei.item_scrapper.scrappable.tooltip":"可以拆解的物品"
 }

@@ -62,5 +62,15 @@
     "item.minecraft.splash_potion.effect.infestationing":"喷溅型虫染药水",
     "item.minecraft.potion.effect.infestationing":"虫染药水",
     "item.minecraft.lingering_potion.effect.infestationing":"滞留型虫染药水",
-    "item.minecraft.tipped_arrow.effect.infestationing":"虫染之箭"
+    "item.minecraft.tipped_arrow.effect.infestationing":"虫染之箭",
+    "entity.necroanimalict.boneman":"Bone Man",
+    "item.necroanimalict.boneman_spawn_egg":"Bone Man Spawn Egg",
+    "effect.necroanimalict.rewired":"Rewired",
+    "effect.necroanimalict.tunedneck":"Stoned",
+    "effect.necroanimalict.blind":"Blind",
+    "effect.necroanimalict.wonderworld":"Wonderworld",
+    "entity.necroanimalict.zarrot":"僵尸鹦鹉",
+    "item.necroanimalict.zarrot_spawn_egg":"僵尸鹦鹉刷怪蛋",
+    "subtitles.zirdambt":"Zird Ambiance",
+    "subtitles.zirdhurt":"zird hurt"
 }
