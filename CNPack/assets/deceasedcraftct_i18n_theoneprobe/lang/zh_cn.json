@@ -52,7 +52,7 @@
     "vmct_i18n_theoneprobe.entity.health":"生命值：",
     "vmct_i18n_theoneprobe.entity.growing":"距离成年：",
     "vmct_i18n_theoneprobe.entity.seconds":"%s秒",
-    "vmct_i18n_theoneprobe.entity.rotation":"旋转角度：%s",
+    "vmct_i18n_theoneprobe.entity.rotation":"旋转角度：",
     "vmct_i18n_theoneprobe.entity.empty":"空",
     "vmct_i18n_theoneprobe.entity.unknown_owner":"未知主人",
     "vmct_i18n_theoneprobe.entity.owner":"主人：",
