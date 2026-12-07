@@ -1,7 +1,7 @@
 {
-    "Friendly":"Friendly",
-    "Neutral":"Neutral",
-    "Aggressive":"Aggressive",
-    "Military Remnants":"Military Remnants",
-    "Savages":"Savages"
+    "Friendly":"友好",
+    "Neutral":"中立",
+    "Aggressive":"敌对",
+    "Military Remnants":"军方残部",
+    "Savages":"暴徒"
 }
