@@ -21,6 +21,7 @@ jobs:
       PROJECT_ID: ${{ vars.ID }}
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
+      sync_sha: ${{ steps.commit.outputs.sync_sha }}
 
     steps:
       - uses: actions/checkout@v4
@@ -64,6 +65,7 @@ jobs:
           if ! git diff-index --quiet HEAD --; then
             git commit -m '从Paratranz同步翻译'
             git push
+            echo "sync_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
             echo "changed=true" >> $GITHUB_OUTPUT
           else
             echo "没有检测到任何翻译更新，跳过提交。"
@@ -87,6 +89,18 @@ jobs:
     steps:
       - name: Checkout code for Release
         uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.paratranz-to-gitHub.outputs.sync_sha }}
+
+      - name: Verify release checkout
+        env:
+          SYNC_SHA: ${{ needs.paratranz-to-gitHub.outputs.sync_sha }}
+        run: |
+          actual_sha="$(git rev-parse HEAD)"
+          if [ "$actual_sha" != "$SYNC_SHA" ]; then
+            echo "::error::Release checkout mismatch: expected $SYNC_SHA, got $actual_sha"
+            exit 1
+          fi
 
       - name: Download Error Report Artifact (if exists)
         id: download_error
@@ -107,6 +121,7 @@ jobs:
         uses: ncipollo/release-action@v1
         with:
           tag: "test-${{ env.datetime }}"
+          commit: ${{ needs.paratranz-to-gitHub.outputs.sync_sha }}
           name: "测试版构建 ${{ env.datetime }}"
           body: |
             自动生成的最新汉化补丁
