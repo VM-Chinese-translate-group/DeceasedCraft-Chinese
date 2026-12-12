@@ -1,0 +1,25 @@
+{
+  "itemGroup.LSA_creative_tab": "Legendary Survival Addon",
+  "block.legendarysurvivaladdon.cooler": "Cooler",
+  "block.legendarysurvivaladdon.heater": "Heater",
+  "block.legendarysurvivaladdon.fan": "Cooling Fan",
+
+  "item.legendarysurvivaladdon.cooler": "Cooler Block",
+  "item.legendarysurvivaladdon.heater": "Heater Block",
+
+  "tooltip.legendarysurvivaladdon.cooler": "Generates a cooling effect in a 30-block radius.",
+  "tooltip.legendarysurvivaladdon.heater": "Provides warmth in a 30-block radius.",
+
+  "message.legendarysurvivaladdon.insufficient_power": "Not enough rotational power!",
+  "message.legendarysurvivaladdon.overheating": "Warning: Overheating detected!",
+
+  "category.legendarysurvivaladdon": "Legendary Survival Addon",
+
+  "key.legendarysurvivaladdon.toggle_cooling": "Toggle Cooling",
+  "key.legendarysurvivaladdon.toggle_heating": "Toggle Heating",
+
+  "status.legendarysurvivaladdon.active": "Active",
+  "status.legendarysurvivaladdon.inactive": "Inactive",
+  "itemGroup.lsa_creative_tab": "LSO Addon"
+
+}

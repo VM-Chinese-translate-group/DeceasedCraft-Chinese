@@ -33,6 +33,7 @@ RAW_RULES: List[RawRule] = [
     ("prefix", "quest.transport", "en_us_trans.json"),
     ("prefix", "quest.collection", "en_us_trans.json"),
     ("prefix", "quest.loot", "en_us_loot.json"),
+    ("prefix", "quest.common.loot", "en_us_loot.json"),
     ("prefix", "quest.district", "en_us_district.json"),
     ("prefix", "quest.story", "en_us_story.json"),
     ("regex", r"^suffuse\.gun\.", "en_us_item.json"),
@@ -81,6 +82,7 @@ def write_json(path: Path, data: OrderedDict[str, str]) -> None:
     print(f"写出 {path}，共 {len(data)} 条")
 
 
+# Keep the original text verbatim when splitting language files.
 def main() -> None:
     if not SOURCE_PATH.is_file():
         raise FileNotFoundError(f"未找到源文件：{SOURCE_PATH}")

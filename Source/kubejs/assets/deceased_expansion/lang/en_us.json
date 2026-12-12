@@ -1,0 +1,7 @@
+{
+  "item.deceased_expansion.pity_slip": "Pity Slip",
+  "item.deceased_expansion.pity_slip.desc": "Unlucky.",
+  "item.deceased_expansion.pity_slip.desc.use": "Use to obtain a pitiful amount of money",
+  "item.deceased_expansion.pity_slip.use.fail": "Couldn't put money to inventory, dropping",
+  "deceased_expansion.gun.error": "noGunError"
+}
