@@ -15,12 +15,42 @@ FILE_URL: str = f"https://paratranz.cn/api/projects/{PROJECT_ID}/files/"
 MERGE_SOURCE_PATH: str = "kubejs/assets/vm/lang/"
 MERGE_OUTPUT_FILE: str = "CNPack/kubejs/assets/deceasedcraft/lang/zh_cn.json"
 
-if not TOKEN or not PROJECT_ID:
-    raise EnvironmentError("环境变量 API_TOKEN 或 PROJECT_ID 未设置。")
+# ParaTranz 路径 -> CNPack 下的重定向输出路径（使用 POSIX 相对路径）
+PATH_REDIRECTS: Dict[str, str] = {
+    "kubejs/assets/mtsofficialpack/language/en_us.json": "config/mts/lang/mtsofficialpack/zh_cn.json",
+    "kubejs/assets/mts/language/en_us.json": "config/mts/lang/mts/zh_cn.json",
+    "kubejs/assets/belroftmotors/language/en_us.json": "config/mts/lang/belroftmotors/zh_cn.json",
+    "kubejs/assets/oamp/language/en_us.json": "config/mts/lang/oamp/zh_cn.json",
+    "kubejs/assets/qmp_a/language/en_us.json": "config/mts/lang/qmp_a/zh_cn.json",
+    "kubejs/assets/qmp_d/language/en_us.json": "config/mts/lang/qmp_d/zh_cn.json",
+    "kubejs/assets/qmp_n/language/en_us.json": "config/mts/lang/qmp_n/zh_cn.json",
+    "kubejs/assets/qmp_s/language/en_us.json": "config/mts/lang/qmp_s/zh_cn.json",
+}
 
 file_id_list: list[int] = []
 file_path_list: list[str] = []
 zh_cn_list: list[dict[str, str]] = []
+
+
+def validate_env() -> None:
+    if not TOKEN or not PROJECT_ID:
+        raise EnvironmentError("环境变量 API_TOKEN 或 PROJECT_ID 未设置。")
+
+
+def normalize_posix_path(path: str | Path) -> str:
+    return str(path).replace("\\", "/").lstrip("/")
+
+
+def resolve_output_path(path: Path) -> Path:
+    """根据重定向表解析最终写入到 CNPack 下的目标路径"""
+    normalized = normalize_posix_path(path)
+    if normalized in PATH_REDIRECTS:
+        return Path("CNPack") / Path(PATH_REDIRECTS[normalized])
+
+    dir_path = Path("CNPack") / path.parent
+    if "vm" in dir_path.as_posix():
+        dir_path = Path(dir_path.as_posix().replace("vm", "deceasedcraft"))
+    return dir_path / "zh_cn.json"
 
 
 def fetch_json(url: str, headers: dict[str, str]) -> list[dict[str, str]]:
@@ -93,22 +123,29 @@ def build_nested_dict(flat_dict: dict[str, str]) -> dict:
     return nested_res
 
 
-def save_translation(zh_cn_dict: dict[str, str], path: Path) -> None:
-    dir_path = Path("CNPack") / path.parent
-    if "vm" in str(dir_path):
-        dir_path = Path(str(dir_path).replace("vm", "deceasedcraft"))
-    dir_path.mkdir(parents=True, exist_ok=True)
-    file_path = dir_path / "zh_cn.json"
-    source_path = str(file_path).replace("zh_cn.json", "en_us.json").replace("CNPack", "Source")
+def save_translation(zh_cn_dict: dict[str, str], path: Path) -> Path:
+    file_path = resolve_output_path(path)
+    file_path.parent.mkdir(parents=True, exist_ok=True)
 
-    print(f"[DEBUG] 正在处理文件: {path}")
-    print(f"[DEBUG] 目标保存位置: {file_path}")
-    print(f"[DEBUG] 尝试匹配源文件: {source_path}")
+    # 优先使用 ParaTranz 原始路径匹配 Source 源文件（确保重定向后仍能找到原 en_us.json）
+    source_path = Path("Source") / path
+    if not source_path.is_file():
+        fallback_source = Path(
+            file_path.as_posix()
+            .replace("zh_cn.json", "en_us.json")
+            .replace("CNPack", "Source", 1)
+        )
+        if fallback_source.is_file():
+            source_path = fallback_source
+
+    print(f"[DEBUG] 正在处理文件: {path.as_posix()}")
+    print(f"[DEBUG] 目标保存位置: {file_path.as_posix()}")
+    print(f"[DEBUG] 尝试匹配源文件: {source_path.as_posix()}")
 
     with open(file_path, "w", encoding="UTF-8") as f:
         try:
             source_json: dict = load_json_file(source_path)
-            print(f"[DEBUG] 成功读取源文件: {source_path}")
+            print(f"[DEBUG] 成功读取源文件: {source_path.as_posix()}")
 
             for key, val in zh_cn_dict.items():
                 if "->" in key:
@@ -117,23 +154,25 @@ def save_translation(zh_cn_dict: dict[str, str], path: Path) -> None:
                     source_json[key] = val
 
             json.dump(source_json, f, ensure_ascii=False, indent=4, separators=(",", ":"))
-            print(f"[SUCCESS] 已按 Source 原文件层级合并保存: {file_path}")
+            print(f"[SUCCESS] 已按 Source 原文件层级合并保存: {file_path.as_posix()}")
         except IOError:
-            print(f"[WARNING] 源文件不存在: {source_path}，转为自动构建嵌套结构模式")
+            print(f"[WARNING] 源文件不存在: {source_path.as_posix()}，转为自动构建嵌套结构模式")
             nested_data = build_nested_dict(zh_cn_dict)
             json.dump(nested_data, f, ensure_ascii=False, indent=4, separators=(",", ":"))
-            print(f"[SUCCESS] 自动嵌套构建完成并保存: {file_path}")
+            print(f"[SUCCESS] 自动嵌套构建完成并保存: {file_path.as_posix()}")
+
+    return file_path
 
 
 def process_translation(file_id: int, path: Path) -> dict[str, str]:
     keys, values = translate(file_id)
 
     try:
-        zh_cn_dict = load_json_file("Source/" + str(path))
+        zh_cn_dict = load_json_file(Path("Source") / path)
     except IOError:
         zh_cn_dict = {}
 
-    is_quest_file = "vm" in str(path)
+    is_quest_file = "vm" in path.as_posix()
 
     for key, value in zip(keys, values):
         value = re.sub(r'\\"', '"', value)
@@ -212,6 +251,11 @@ def normal_json2_ftb_desc(origin_en_us):
 
 
 def main() -> None:
+    validate_env()
+    file_id_list.clear()
+    file_path_list.clear()
+    zh_cn_list.clear()
+
     get_files()
     ftbquests_dict = {}
     merged_translations: Dict[str, str] = {}
@@ -230,8 +274,8 @@ def main() -> None:
             zh_cn_list.append(zh_cn_dict)
             if "kubejs/assets/quests/lang/" in path_str:
                 ftbquests_dict.update(zh_cn_dict)
-            save_translation(zh_cn_dict, path)
-            print(f"[INFO] 已完成保存：{re.sub('en_us.json', 'zh_cn.json', str(path))}")
+            saved_path = save_translation(zh_cn_dict, path)
+            print(f"[INFO] 已完成保存：{saved_path.as_posix()}")
 
     if merged_translations:
         print(f"\n[INFO] 开始处理合并文件导出 -> {MERGE_OUTPUT_FILE}")
