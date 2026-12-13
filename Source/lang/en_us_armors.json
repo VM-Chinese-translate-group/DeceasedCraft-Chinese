@@ -115,7 +115,7 @@
   "armors.soldier.description_ranged": "§d +75% HMG Damage",
   "armors.soldier.description_crit_dmg": "§a +50% Crit Damage",
   "armors.soldier.description_reduction": "§a +40% Damage Reduction",
-  "armors.soldier.description_movement": "§a -25% Movement Speed",
+  "armors.soldier.description_movement": "§c -25% Movement Speed",
   "armors.soldier.description_weakness": "§6 Grants Weakness Immunity",
   "tooltip.translation.spacecatasb.settitle.armors.spec_ops.title": "Spec Ops",
   "armors.spec_ops.description_ranged": "§d +100% Rifle Damage",
