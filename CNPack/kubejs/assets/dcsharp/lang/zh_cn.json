@@ -620,5 +620,8 @@
     "config.dcsharp.category.debug.profile_hordes_with_spark":"Profile Hordes with Spark",
     "config.dcsharp.category.debug.profile_hordes_with_spark.description":"Start a 300-second Spark profile when a player's horde event starts. Requires Spark.\nDefault: False",
     "config.dcsharp.category.debug.lost_cities_missing_block_placeholder":"Lost Cities Missing Block Placeholder",
-    "config.dcsharp.category.debug.lost_cities_missing_block_placeholder.description":"Replace missing Lost Cities palette blocks with red stained glass for debugging.\nDefault: False"
+    "config.dcsharp.category.debug.lost_cities_missing_block_placeholder.description":"Replace missing Lost Cities palette blocks with red stained glass for debugging.\nDefault: False",
+    "dcsharp.attribute.name.armour_hardness":"Armour Hardness",
+    "config.dcsharp.category.rendering.immersive_vehicles.idle_dynamic_light_voxel_skipping":"Skip Idle Dynamic Light Blocks",
+    "config.dcsharp.category.rendering.immersive_vehicles.idle_dynamic_light_voxel_skipping.description":"Once any vehicle light has been seen, IV keeps reading the blocks around the camera and uploading them to the GPU every frame, even when every light is off. With this on, that work waits until a light, flare or beam is actually drawn, then catches up in that frame. Lighting looks the same.\nDefault: true"
 }
