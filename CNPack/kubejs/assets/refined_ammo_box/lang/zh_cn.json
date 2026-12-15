@@ -1,6 +1,6 @@
 {
-    "item.refined_ammo_box.ammo_box":"Wireless Ammo Box",
-    "item.refined_ammo_box.creative_ammo_box":"Creative Wireless Ammo Box",
-    "itemGroup.refined_ammo_box.creative_tab":"Refined Ammo Box",
-    "chat.refined_ammo_box.cleared_ammo_data":"Ammo data has been reset"
+    "item.refined_ammo_box.ammo_box":"无线弹药盒",
+    "item.refined_ammo_box.creative_ammo_box":"创造无线弹药盒",
+    "itemGroup.refined_ammo_box.creative_tab":"精致弹药盒",
+    "chat.refined_ammo_box.cleared_ammo_data":"弹药盒数据已刷新"
 }
