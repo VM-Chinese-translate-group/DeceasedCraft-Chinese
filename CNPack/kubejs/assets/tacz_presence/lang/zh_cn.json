@@ -1,7 +1,7 @@
 {
     "gui.tacz.hud.no_ammo":"无弹药可供装填",
     "gui.tacz.hud.reload":"请重新装填",
-    "gui.tacz.hud.low_ammo":"弹药不足",
+    "gui.tacz.hud.low_ammo":"弹药量低",
     "config.tacz_presence.title":"TACZ: Presence Settings",
     "config.tacz_presence.cat.hud":"HUD",
     "config.tacz_presence.gun_hud_type":"Gun HUD Style",
