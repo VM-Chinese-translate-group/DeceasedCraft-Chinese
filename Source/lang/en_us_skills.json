@@ -19,7 +19,7 @@
   "skills.vitality.description": "Gain XP by recovering health!",
   "skills.vitality.health": "Health",
   "skills.vitality.infection_resistance": "Infection Resistance",
-  "skills.vitality.infection_resistance.description": "Reduce the infection chance inflicted from the zombies by a flat amount of percentage.",
+  "skills.vitality.infection_resistance.description": "Reduces the chance of being infected by a zombie's attack. The reduction is a percentage of that chance, not a flat amount.",
   "skills.vitality.healing": "Healing",
   "skills.vitality.healing.description": "Provides a bonus heal from all healing sources.",
   "skills.athlete": "Athlete",

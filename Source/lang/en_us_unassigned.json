@@ -33,7 +33,7 @@
   "attribute.name.dcsharp.vehicle_damage_multiplier": "Vehicle Damage Multiplier",
   "attribute.name.dcsharp.vehicle_damage_multiplier.desc": "Provides damage multiplier to all immersive vehicle guns, including tanks and turrets.",
   "attribute.hordes.infection_resistance": "Infection Resistance",
-  "attribute.hordes.infection_resistance.desc": "Provides infection resistance against enemies based on a flat chance.",
+  "attribute.hordes.infection_resistance.desc": "Reduces the chance of being infected by an enemy's attack. The reduction is a percentage of that chance, not a flat amount.",
   "quest.chapter.collection": "&l&6Collectibles&r",
   "quest.chapter.combat": "&l&6Combat&r",
   "quest.chapter.credits": "&l&6Credits&r",

@@ -37,7 +37,7 @@
   "tooltip.translation.spacecatasb.settitle.armors.ghillie.title": "Camouflage",
   "armors.ghillie.description_dodge": "§a +25% Dodge Chance",
   "tooltip.translation.spacecatasb.settitle.armors.metal.title": "Vanilla Flavour",
-  "armors.metal.description_dodge": "§a +5 Extra Armor",
+  "armors.metal.description_armor": "§a +5 Extra Armor",
   "armors.metal.description_movement": "§c -5% Movement Speed",
   "tooltip.translation.spacecatasb.settitle.armors.ballistic.title": "Ballistic Protection",
   "armors.nausea": "§6 Grants Nausea Immunity",
